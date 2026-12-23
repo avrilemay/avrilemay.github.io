@@ -454,65 +454,6 @@
     .news-item time { padding-top: 0; }
   }
 
-  /* Research — ruled list (no box) */
-  .research-grid { margin-top: 1.5rem; }
-  .research-card {
-    display: block;
-    padding: 1.1rem 1.3rem 1.1rem 2.4rem;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    position: relative;
-    cursor: pointer;
-    overflow: hidden;
-    transition: background 0.15s ease;
-  }
-  .research-card:last-child { border-bottom: none; }
-  .research-card::before {
-    content: "\25B8";
-    position: absolute;
-    left: 1.1rem;
-    top: 1.15rem;
-    color: var(--accent);
-    transition: transform 0.15s ease;
-  }
-  .research-card:hover { background: var(--bg-hover); }
-  .research-card:hover::before { transform: translateX(2px); }
-  .research-card h3 {
-    display: inline;
-    font-family: var(--mono);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .research-card .tag {
-    float: right;
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.66rem;
-    text-transform: lowercase;
-    letter-spacing: 0;
-    color: var(--accent-dim);
-    margin: 0;
-  }
-  .research-card .tag::before { content: "#"; opacity: 0.7; margin-right: 0.1rem; }
-  .research-card .research-meta { color: var(--ink-soft); font-size: 0.84rem; margin-top: 0.4rem; clear: both; }
-  .research-card p { color: var(--ink-soft); font-size: 0.88rem; margin-top: 0.45rem; clear: both; }
-  .research-card .read-more {
-    margin-top: 0.5rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    text-transform: lowercase;
-    letter-spacing: 0;
-    color: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: gap 0.2s ease;
-  }
-  .research-card:hover .read-more { gap: 0.7rem; }
-
   /* Publications — numbered .bib reference list (no thumbnails) */
   #publications { counter-reset: pub; }
   .pub {
@@ -600,26 +541,6 @@
   .award p { font-size: 0.86rem; color: var(--ink-soft); }
 
   /* Projects — feature block + directory listing */
-  .project-feature {
-    padding: 0.4rem 0 0.7rem 1.5rem;
-    border-left: 2px solid var(--accent);
-    margin: 1.5rem 0;
-  }
-  .project-feature-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.75rem;
-  }
-  .project-feature-head h3 {
-    font-family: var(--mono);
-    font-size: 1.08rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-  }
   .project-result {
     font-family: var(--mono);
     font-size: 0.72rem;
@@ -631,7 +552,6 @@
   }
   .project-result::before { content: "["; }
   .project-result::after  { content: "]"; }
-  .project-feature p { color: var(--ink-soft); font-size: 0.92rem; }
   .project-links {
     margin-top: 1.25rem;
     display: flex;
@@ -648,58 +568,23 @@
   }
   .project-links a:hover { border-bottom-color: var(--accent); }
 
-  .project-grid { display: block; margin-top: 1.25rem; }
-  .project-card {
-    display: block;
-    padding: 0.95rem 1.3rem 0.95rem 2.4rem;
-    background: transparent;
-    border: none;
-    position: relative;
-    transition: background 0.15s ease;
-  }
-  .project-card:last-child { border-bottom: none; }
-  .project-card::before {
-    content: "\25B8";
-    position: absolute;
-    left: 1.1rem;
-    top: 1rem;
-    color: var(--accent);
-    transition: transform 0.15s ease;
-  }
-  .project-card:hover { background: var(--bg-hover); }
-  .project-card:hover::before { transform: translateX(2px); }
-  .project-link {
-    margin-top: 0.5rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    text-transform: lowercase;
-    letter-spacing: 0;
-    color: var(--accent);
-    border-bottom: 1px solid transparent;
-    display: inline-block;
-    clear: both;
-  }
-  .project-link:hover { border-bottom-color: var(--accent); }
-  .project-tag {
-    float: right;
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    text-transform: lowercase;
-    letter-spacing: 0;
-    color: var(--ink-faint);
-    margin: 0;
-  }
+  /* Projects: image tiles, each opens its modal */
+  .project-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .project-tile { cursor: pointer; border: 1px solid var(--line); transition: background 0.15s ease, border-color 0.15s ease; }
+  .project-tile:hover, .project-tile.kbd-active { background: var(--bg-hover); border-color: var(--accent); }
+  .project-caption { padding: 0.8rem 1rem 1rem; }
+  .tile-meta { font-family: var(--sans); font-size: 0.82rem; line-height: 1.5; color: var(--ink-faint); margin-top: 0.3rem; }
+  .project-tile p { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); margin-top: 0.4rem; }
+  body.cursor-hidden video[controls] { cursor: auto !important; }
+  .project-tile h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .project-tag { display: block; font-family: var(--mono); font-size: 0.66rem; text-transform: lowercase; color: var(--ink-faint); margin-bottom: 0.25rem; }
   .project-tag::before { content: "# "; }
-  .project-card h4 {
-    display: inline;
-    font-family: var(--mono);
-    font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-  .project-card p { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.4rem; clear: both; }
+  .shot { background: #fff; aspect-ratio: 16 / 10; overflow: hidden; }
+  .shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: contain; padding: 0.6rem; }
+  .shot.cover img, .shot.cover video { object-fit: cover; padding: 0; }
+  .project-tile .shot { border-bottom: 1px solid var(--line); }
+  .modal-shot { display: block; max-width: 100%; max-height: 380px; margin: 0 auto 1.5rem; background: #fff; border: 1px solid var(--line); }
+  @media (max-width: 600px) { .project-tiles { grid-template-columns: 1fr; } }
 
   /* Timeline (education / teaching) */
   .timeline { margin-top: 1.5rem; }
@@ -741,18 +626,9 @@
 
   /* Contact */
   #contact .contact-block {
-    padding: 0.4rem 0 0.6rem 1.5rem;
+    padding: 0.4rem 0 0.6rem;
     margin-top: 1rem;
     position: relative;
-  }
-  #contact .contact-block::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--accent);
   }
   #contact p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 1rem; }
   .contact-grid {
@@ -848,15 +724,6 @@
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
   }
-  .modal::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--accent);
-  }
   .modal-backdrop.active .modal { transform: translateY(0); }
   .modal-close {
     position: absolute;
@@ -944,7 +811,6 @@
     font-family: var(--mono);
     font-style: normal;
     color: var(--ink-soft);
-    border-left: 2px solid var(--accent);
   }
   .modal-paper em { font-style: normal; color: var(--ink); }
   .modal-paper a { color: var(--accent); font-weight: 500; font-style: normal; }
@@ -1009,10 +875,9 @@
   /* ===== HYBRID TYPE (prose in system sans, terminal accents stay mono) ===== */
   body,
   p, .lede, ul.bullets li,
-  .research-card p, .research-card h3,
   .pub-body h3, .pub-authors,
   .award p, .award h3,
-  .project-feature p, .project-feature-head h3, .project-card p, .project-card h4,
+  .project-tile h3,
   .timeline-body h3, .timeline-body p, .org,
   .contact-block p,
   .modal p, .modal h2, .modal li, .modal h3 {
@@ -1181,6 +1046,10 @@
           </li>
           <li class="news-item">
             <time datetime="2026-12">Dec 2026</time>
+            <span>A sneak peek at some of the projects I worked on this semester at École Polytechnique: <a href="#projects" data-open="modal-votes"><strong>Parliamentary Votes in France</strong></a> (Data Visualization) and <a href="#projects" data-open="modal-underwater"><strong>Underwater image enhancement</strong></a> (Computer Vision).</span>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-12">Dec 2026</time>
             <span>Presenting our paper <a href="https://doi.org/10.3233/FAIA261393" target="_blank" rel="noopener"><strong>A Grammar of French Civil Cassation: A Ground-Level Dataset and Tool</strong></a> as an oral presentation 🌟 at <a href="https://www.irit.fr/jurix2026/" target="_blank" rel="noopener"><strong>JURIX 2026</strong></a> in Toulouse, France (Dec 9–10).</span>
           </li>
           <li class="news-item">
@@ -1219,65 +1088,42 @@
         <span class="section-kicker">Click any entry for details</span>
       </div>
 
-      <div class="research-grid">
-        <div class="research-card" data-modal="modal-biasaudit">
-          <span class="tag">Interpretability · Fairness</span>
-          <h3>Interpretability Auditing for Bias Measurement</h3>
-          <div class="research-meta">Emory University · Supervisor: Prof. Ali Emami</div>
-          <p>
-            When can readouts of a model's internal representations be trusted
-            for bias measurement? Research on evaluation
-            protocols for the reliability of interpretability methods in
-            social-bias auditing, across multiple open-weight LLMs.
-          </p>
-          <span class="read-more">Read more →</span>
+      <div class="project-tiles">
+        <div class="project-tile" data-modal="modal-biasaudit">
+          <div class="shot cover"><img src="img/tile-audit.webp" alt="Stacked model layers, with one hidden state highlighted and the output at the top" loading="lazy" /></div>
+          <div class="project-caption">
+            <span class="project-tag">Interpretability · Fairness</span>
+            <h3>Interpretability Auditing for Bias Measurement</h3>
+            <div class="tile-meta">Emory University · Prof. Ali Emami</div>
+            <p>When can readouts of a model's internal representations be trusted for bias measurement?</p>
+          </div>
         </div>
-
-        <div class="research-card" data-modal="modal-cassation">
-          <span class="tag">Legal NLP · Internship 2026</span>
-          <h3>Argument Mining on French Supreme Court Rulings</h3>
-          <div class="research-meta">i3 – Interdisciplinary Institute for Innovation, CNRS UMR 9217, Palaiseau, France · Supervisors: Prof. Tiphaine Viard, Prof. Maria Boritchev, Prof. Thomas Le Goff</div>
-          <p>
-            A large-scale extraction pipeline exploiting the codified rhetorical
-            structure of French <em>cassation</em> rulings to map each ground of
-            appeal to the court's response: 121K+ argument pairs across 86K
-            decisions and the five civil chambers. Lead author of
-            <em>A Grammar of French Civil Cassation: A Ground-Level Dataset and Tool</em>
-            (JURIX 2026), with Tamara Dhorasoo, Nils Holzenberger,
-            Thomas Le Goff, Tiphaine Viard, and Maria Boritchev.
-          </p>
-          <span class="read-more">Read more →</span>
+        <div class="project-tile" data-modal="modal-cassation">
+          <div class="shot cover"><img src="img/tile-cassation.webp" alt="Three grounds of appeal flowing to the court's answer: two rejected, one quashed" loading="lazy" /></div>
+          <div class="project-caption">
+            <span class="project-tag">Legal NLP · JURIX 2026</span>
+            <h3>Argument Mining on French Supreme Court Rulings</h3>
+            <div class="tile-meta">i3, Télécom Paris · Prof. Tiphaine Viard, Prof. Maria Boritchev, Prof. Thomas Le Goff</div>
+            <p>Mapping each ground of appeal to the court's response, at scale.</p>
+          </div>
         </div>
-
-        <div class="research-card" data-modal="modal-mechinterp">
-          <span class="tag">Mech Interp</span>
-          <h3>Cultural Binding Heads</h3>
-          <div class="research-meta">SAMOVAR, Télécom SudParis · Supervisor: Prof. Luca Benedetto</div>
-          <p>
-            Why do LLMs default to equal treatment across cultural groups even
-            when context warrants differentiation? I identify the 2–3 mid-layer
-            attention heads that causally mediate cultural binding across eight
-            language models, and find that models know 3–6× more than they act
-            upon: the bottleneck is <em>routing</em>, not knowledge. Lead author
-            of <em>Cultural Binding Heads in Language Models</em> (BlackboxNLP 2026),
-            with Luca Benedetto.
-          </p>
-          <span class="read-more">Read more →</span>
+        <div class="project-tile" data-modal="modal-mechinterp">
+          <div class="shot cover"><img src="img/tile-binding.webp" alt="Attention arcs over a sentence, with the arc from Indian to Holi highlighted" loading="lazy" /></div>
+          <div class="project-caption">
+            <span class="project-tag">Mech Interp · BlackboxNLP 2026</span>
+            <h3>Cultural Binding Heads</h3>
+            <div class="tile-meta">SAMOVAR, Télécom SudParis · Prof. Luca Benedetto</div>
+            <p>Why do LLMs default to equal treatment across cultural groups even when context warrants differentiation?</p>
+          </div>
         </div>
-
-        <div class="research-card" data-modal="modal-legalnlp">
-          <span class="tag">Legal NLP</span>
-          <h3>Where Experts Disagree, Models Fail</h3>
-          <div class="research-meta">DIG Team, LTCI, Télécom Paris · Supervisor: Prof. Nils Holzenberger</div>
-          <p>
-            A benchmark of 1,015 passage–article pairs in French civil law,
-            annotated by three legal experts (κ = 0.33). Annotator disagreement
-            turns out to be the strongest predictor of model failure on implicit
-            statutory citation. Lead author of <em>Where Experts Disagree, Models Fail:
-            Detecting Implicit Legal Citations in French Court Decisions</em>
-            (NLLP 2026), with Tamara Dhorasoo, Soline Pellez, and Nils Holzenberger.
-          </p>
-          <span class="read-more">Read more →</span>
+        <div class="project-tile" data-modal="modal-legalnlp">
+          <div class="shot cover"><video src="video/citations.mp4" poster="img/tile-citations.webp" muted loop playsinline preload="none" aria-label="A sentence in the style of a court decision, then the question: does Article 1192 apply?"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">Legal NLP · NLLP 2026</span>
+            <h3>Where Experts Disagree, Models Fail</h3>
+            <div class="tile-meta">DIG Team, LTCI, Télécom Paris · Prof. Nils Holzenberger</div>
+            <p>Detecting implicit statutory citations in French court decisions.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1343,6 +1189,24 @@
 
       <div class="awards-grid">
         <div class="award">
+          <div class="award-meta">Dec 2026 · Toulouse</div>
+          <h3>JURIX 2026 Best Student Paper Runner-up</h3>
+          <p>
+            For <a href="https://doi.org/10.3233/FAIA261393" target="_blank" rel="noopener">A Grammar of French Civil Cassation: A Ground-Level Dataset and Tool</a>,
+            39th International Conference on Legal Knowledge and Information Systems.
+          </p>
+        </div>
+
+        <div class="award">
+          <div class="award-meta">Sep 2026 · BlackboxNLP</div>
+          <h3>BlackboxNLP 2026 Travel Grant</h3>
+          <p>
+            Awarded by the BlackboxNLP organizers: EMNLP 2026 registration fee
+            support for in-person attendance.
+          </p>
+        </div>
+
+        <div class="award">
           <div class="award-meta">2025–2026 · Renewed for 2026–2027</div>
           <h3>IP Paris PhD Track Excellence Scholarship</h3>
           <p>
@@ -1368,75 +1232,52 @@
     <section id="projects">
       <div class="section-header">
         <h2 class="section-title">Projects</h2>
-        <span class="section-kicker">Selected technical work</span>
+        <span class="section-kicker">Click any project for details</span>
       </div>
 
-      <div class="project-feature">
-        <div class="project-feature-head">
-          <h3>Influencer or Observer: Predicting Social Roles on Twitter</h3>
-          <span class="project-result">1st of 87 · 88.0% accuracy</span>
+      <div class="project-tiles">
+        <div class="project-tile" data-modal="modal-twitter">
+          <div class="shot cover"><video src="video/twitter.mp4" poster="img/poster-twitter.webp" muted loop playsinline preload="none" aria-label="Two invented tweets: one user is classified as an influencer, the other as an observer"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">Deep Learning · Kaggle</span>
+            <h3>Influencer or Observer: Predicting Social Roles on Twitter</h3>
+            <span class="project-result">1st of 87 · 88.0% accuracy</span>
+          </div>
         </div>
-        <p>
-          Winning entry for the INF554 Deep Learning Kaggle challenge at École
-          Polytechnique, with Falguny Barua Ema and Saurabh Mishra. A stacking
-          ensemble that predicts whether a Twitter user is an influencer or an
-          observer: LightGBM over 1,373 user-level behavioral features,
-          fine-tuned CamemBERTa-v2 reading multi-view "user cards" of aggregated
-          tweets, and a HistGradientBoosting meta-learner combining both signals.
-          Behavioral and linguistic features turned out to be complementary,
-          which is what pushed the ensemble past either model alone.
-        </p>
-        <div class="project-links">
-          <a href="https://github.com/avrilemay/twitter-influencer-classification" target="_blank" rel="noopener">View code ↗</a>
-          <a href="twitter-influencer-report.pdf" target="_blank" rel="noopener">Read the report (PDF) ↗</a>
+        <div class="project-tile" data-modal="modal-underwater">
+          <div class="shot cover"><video src="video/underwater.mp4" poster="img/poster-underwater.webp" muted loop playsinline preload="none" aria-label="Underwater photo, raw on the left and corrected on the right"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">Computer vision · Stereo</span>
+            <h3>Underwater image enhancement</h3>
+          </div>
         </div>
-      </div>
-
-      <div class="project-grid">
-        <div class="project-card">
-          <span class="project-tag">D3.js · Interactive visualization</span>
-          <h4>Votes in the French National Assembly</h4>
-          <p>
-            Interactive D3 site on the 8,609 roll calls of the 17th legislature,
-            built from the Assembly's open data. A map and a one-square-per-seat
-            cartogram of the 577 constituencies with their INSEE profiles, and a
-            circle of the 563 deputies with hierarchical edge bundling, plus a
-            group matrix, to see who votes like whom on each topic. Individual
-            project for the Data Visualization course at École Polytechnique.
-          </p>
-          <a class="project-link" href="https://avrilemay.github.io/assemblee-votes/" target="_blank" rel="noopener">Live site ↗</a>
+        <div class="project-tile" data-modal="modal-votes">
+          <div class="shot cover"><video src="video/assembly-votes-short.mp4" poster="img/poster-votes-short.webp" muted loop playsinline preload="none" aria-label="Cartogram of the 577 constituencies, one square per seat"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">D3.js · Interactive visualization</span>
+            <h3>Parliamentary Votes in France</h3>
+          </div>
         </div>
-
-        <div class="project-card">
-          <span class="project-tag">NetLogo · Multi-agent</span>
-          <h4>How many dogs to herd sheep?</h4>
-          <p>
-            NetLogo agent-based study, with Prof. Ada Diaconescu (LTCI,
-            Télécom Paris), of how herding effort scales with flock size.
-            Proposes a local sheep-density gradient as a tractable proxy for
-            the flock's centre of mass.
-          </p>
-          <a class="project-link" href="https://github.com/avrilemay/sheepherding-scaling" target="_blank" rel="noopener">Code ↗</a>
+        <div class="project-tile" data-modal="modal-sheep">
+          <div class="shot cover"><video src="video/sheep.mp4" poster="img/poster-sheep.webp" muted loop playsinline preload="none" aria-label="NetLogo simulation: 5 dogs gather 150 sheep and lead them to the gate"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">NetLogo · Multi-agent</span>
+            <h3>How many dogs to herd sheep?</h3>
+          </div>
         </div>
-
-        <div class="project-card">
-          <span class="project-tag">R · Shiny · Time series</span>
-          <h4>French electricity consumption forecasting</h4>
-          <p>
-            Interactive R Shiny app for rolling forecasts of national electricity
-            demand, with built-in model performance testing.
-          </p>
-          <a class="project-link" href="https://avrilemay.shinyapps.io/electricity/" target="_blank" rel="noopener">Live demo ↗</a>
+        <div class="project-tile" data-modal="modal-electricity">
+          <div class="shot cover"><video src="video/electricity.mp4" poster="img/poster-electricity.webp" muted loop playsinline preload="none" aria-label="Weekly electricity demand in France, 2012 to 2024, drawn over time"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">R · Shiny · Time series</span>
+            <h3>French electricity consumption forecasting</h3>
+          </div>
         </div>
-
-        <div class="project-card">
-          <span class="project-tag">C · From scratch</span>
-          <h4>Self-Organizing Map classifier</h4>
-          <p>
-            A Kohonen self-organizing map implemented from scratch in C, used as
-            an unsupervised classifier.
-          </p>
-          <a class="project-link" href="https://github.com/avrilemay/SOM" target="_blank" rel="noopener">Code ↗</a>
+        <div class="project-tile" data-modal="modal-som">
+          <div class="shot cover"><video src="video/som.mp4" poster="img/poster-som.webp" muted loop playsinline preload="none" aria-label="The 10 by 10 map sorting itself during training"></video></div>
+          <div class="project-caption">
+            <span class="project-tag">C · From scratch</span>
+            <h3>Self-Organizing Map classifier</h3>
+          </div>
         </div>
       </div>
     </section>
@@ -1602,6 +1443,91 @@
 </div>
 
 <!-- ============ MODALS ============ -->
+<div class="modal-backdrop" id="modal-twitter">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">Deep Learning · Kaggle</span>
+    <h2>Influencer or Observer: Predicting Social Roles on Twitter</h2>
+    <div class="modal-dates">1st of 87 · 88.0% accuracy</div>
+    <img class="modal-shot" src="img/twitter.webp" alt="User-level accuracy per epoch for eight encoder models" loading="lazy" />
+    <p>Winning entry for the INF554 Deep Learning Kaggle challenge at École Polytechnique, with Falguny Barua Ema and Saurabh Mishra. It predicts whether a Twitter user is an influencer or an observer. One model looks at behavior (LightGBM), another reads the tweets (CamemBERTa-v2), and a third combines them. Behavioral and linguistic features turned out to be complementary.</p>
+    <div class="project-links">
+      <a href="https://github.com/avrilemay/twitter-influencer-classification" target="_blank" rel="noopener">View code ↗</a>
+      <a href="twitter-influencer-report.pdf" target="_blank" rel="noopener">Read the report (PDF) ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-underwater">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">Computer vision · Stereo</span>
+    <h2>Underwater image enhancement</h2>
+    <video class="modal-shot" controls src="video/underwater.mp4" poster="img/poster-underwater.webp" muted loop playsinline preload="none" aria-label="Underwater photo, raw on the left and corrected on the right"></video>
+    <p>Color restoration of underwater photos from stereo distance, with Alexandre Paresy. Project for the Image Analysis and Computer Vision course at École Polytechnique.</p>
+    <div class="project-links">
+      <a href="https://huggingface.co/spaces/avrilemay/underwater-coloration" target="_blank" rel="noopener">Live demo ↗</a>
+      <a href="https://github.com/avrilemay/underwater-image-enhancement" target="_blank" rel="noopener">Code ↗</a>
+      <a href="underwater-slides.pdf" target="_blank" rel="noopener">Slides (PDF) ↗</a>
+      <a href="video/underwater-full.mp4" target="_blank" rel="noopener">Full video ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-votes">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">D3.js · Interactive visualization</span>
+    <h2>Parliamentary Votes in France</h2>
+    <video class="modal-shot" controls src="video/assembly-votes.mp4" poster="img/poster-votes.webp" muted loop playsinline preload="none" aria-label="Cartogram of the 577 constituencies, one square per seat"></video>
+    <p>Interactive D3 site on the votes of the French National Assembly (17th legislature), built from its open data. It maps the 577 constituencies and shows which deputies vote alike on each topic. Individual project for the Data Visualization course at École Polytechnique.</p>
+    <div class="project-links">
+      <a href="https://avrilemay.github.io/assemblee-votes/" target="_blank" rel="noopener">Live site ↗</a>
+      <a href="https://github.com/avrilemay/assemblee-votes" target="_blank" rel="noopener">Code ↗</a>
+      <a href="video/assembly-votes.mp4" target="_blank" rel="noopener">Full video ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-sheep">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">NetLogo · Multi-agent</span>
+    <h2>How many dogs to herd sheep?</h2>
+    <video class="modal-shot" controls src="video/sheep.mp4" poster="img/poster-sheep.webp" muted loop playsinline preload="none" aria-label="NetLogo simulation: 5 dogs gather 150 sheep and lead them to the gate"></video>
+    <p>NetLogo agent-based study, with Prof. Ada Diaconescu (LTCI, Télécom Paris), of how herding effort scales with flock size. Proposes a local sheep-density gradient as a tractable proxy for the flock's centre of mass.</p>
+    <div class="project-links">
+      <a href="https://github.com/avrilemay/sheepherding-scaling" target="_blank" rel="noopener">Code ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-electricity">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">R · Shiny · Time series</span>
+    <h2>French electricity consumption forecasting</h2>
+    <video class="modal-shot" controls src="video/electricity.mp4" poster="img/poster-electricity.webp" muted loop playsinline preload="none" aria-label="Weekly electricity demand in France, 2012 to 2024, drawn over time"></video>
+    <p>Interactive R Shiny app for rolling forecasts of national electricity demand, with built-in model performance testing.</p>
+    <div class="project-links">
+      <a href="https://avrilemay.shinyapps.io/electricity/" target="_blank" rel="noopener">Live demo ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-som">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+    <span class="modal-tag">C · From scratch</span>
+    <h2>Self-Organizing Map classifier</h2>
+    <video class="modal-shot" controls src="video/som.mp4" poster="img/poster-som.webp" muted loop playsinline preload="none" aria-label="The 10 by 10 map sorting itself during training"></video>
+    <p>A Kohonen self-organizing map implemented from scratch in C, used as an unsupervised classifier.</p>
+    <div class="project-links">
+      <a href="https://github.com/avrilemay/SOM" target="_blank" rel="noopener">Code ↗</a>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="modal-biasaudit">
   <div class="modal" role="dialog" aria-modal="true">
     <button class="modal-close" aria-label="Close">×</button>
@@ -1610,19 +1536,8 @@
     <div class="modal-meta"><strong>Student Researcher</strong> · Emory University · Supervisor: Prof. Ali Emami</div>
     <div class="modal-dates">Jun 2026–Present</div>
 
-    <p>
-      Interpretability methods are increasingly used to audit social bias in
-      language models, yet their readouts are rarely validated themselves.
-      When does what we read off a model's internals reflect what the model
-      actually does?
-    </p>
-
-    <h3>Focus</h3>
-    <ul>
-      <li>Reliability of interpretability methods for social-bias auditing</li>
-      <li>Evaluation protocols for trusting internal-representation readouts</li>
-      <li>Bias measurement across multiple open-weight LLMs</li>
-    </ul>
+    <img class="modal-shot" src="img/readouts.webp" alt="Illustrative example: one question about two people, read from the same hidden state by four methods" loading="lazy" />
+    <p>Research on interpretability methods for social-bias auditing: designing an evaluation protocol to establish when readouts of a model's internal representations can be trusted for bias measurement, across multiple open-weight LLMs.</p>
   </div>
 </div>
 
@@ -1633,28 +1548,9 @@
     <h2>Cultural Binding Heads in Language Models</h2>
     <div class="modal-meta"><strong>Student Researcher</strong> · SAMOVAR, Télécom SudParis · Supervisor: Prof. Luca Benedetto</div>
     <div class="modal-dates">Feb 2026–Jul 2026</div>
+    <img class="modal-shot" src="img/binding-heads.webp" alt="Change in binding strength when the binding heads are cut or amplified, for four instruct and four base models" loading="lazy" />
 
-    <p>
-      Why do LLMs default to equal treatment across cultural groups even when
-      context warrants differentiation? The project asks whether cultural binding
-      is encoded in <em>knowledge representations</em> or in the
-      <em>routing mechanism</em> that selects which knowledge to attend to.
-    </p>
-
-    <h3>Method</h3>
-    <ul>
-      <li>Causal intervention across eight LLMs (Mistral, Llama, Gemma, Mistral-Nemo, both instruct and base)</li>
-      <li>Edge knockout to isolate causal mediators</li>
-      <li>Dose–response analysis to characterise circuit strength</li>
-    </ul>
-
-    <h3>Key findings</h3>
-    <ul>
-      <li>2–3 mid-layer attention heads causally mediate cultural binding across eight LLMs</li>
-      <li>Models know 3–6× more than they act upon: the bottleneck is <em>routing</em>, not knowledge</li>
-      <li>Identified circuits transfer from instruct to base models</li>
-      <li>One model family shows SFT reprogramming the binding circuit rather than amplifying it</li>
-    </ul>
+    <p>Causal analysis of why LLMs default to equal treatment across cultural groups even when context warrants differentiation. We identify 2–3 mid-layer attention heads mediating cultural binding across 8 LLMs, and show that models know 3–6× more than they act upon.</p>
 
     <div class="modal-paper">
       Avrile Floro and Luca Benedetto. 2026.
@@ -1674,26 +1570,9 @@
     <h2>Where Experts Disagree, Models Fail</h2>
     <div class="modal-meta"><strong>Student Researcher</strong> · DIG Team, LTCI, Télécom Paris · Supervisor: Prof. Nils Holzenberger</div>
     <div class="modal-dates">Apr 2025–Jul 2026</div>
+    <img class="modal-shot" src="img/implicit-citations.webp" alt="Figure 1: explicit and implicit statutory citations" loading="lazy" />
 
-    <p>
-      A benchmark for detecting <em>implicit</em> statutory citations
-      (references to legal articles that judges use without quoting them) in
-      French civil law decisions. The core finding is methodological: annotator
-      disagreement is not noise but the central signal.
-    </p>
-
-    <h3>What I built</h3>
-    <ul>
-      <li>1,015 passage–article pairs annotated by three legal experts (Cohen's κ = 0.33)</li>
-      <li>Full pipeline: Judilibre data collection, JuriBERT bi-encoder training, adversarial filtering</li>
-      <li>Coordination of the expert annotation campaign</li>
-    </ul>
-
-    <h3>Key finding</h3>
-    <ul>
-      <li>Annotator disagreement is the strongest predictor of model failure</li>
-      <li>68% of false positives concentrate on the 33% of disputed cases</li>
-    </ul>
+    <p>Benchmark of 1,015 passage–article pairs annotated by three legal experts (κ = 0.33). Annotator disagreement is the strongest predictor of model failure: 68% of false positives fall on the 33% of disputed cases.</p>
 
     <div class="modal-paper">
       Avrile Floro, Tamara Dhorasoo, Soline Pellez, and Nils Holzenberger. 2026.
@@ -1710,27 +1589,16 @@
     <button class="modal-close" aria-label="Close">×</button>
     <span class="modal-tag">Legal NLP · Research Internship</span>
     <h2>Argument Mining on French Supreme Court Rulings</h2>
-    <div class="modal-meta"><strong>Research Intern</strong> · i3 – Interdisciplinary Institute for Innovation, CNRS UMR 9217, Palaiseau, France · Supervisors: Prof. Tiphaine Viard, Prof. Maria Boritchev, Prof. Thomas Le Goff</div>
+    <div class="modal-meta"><strong>Research Intern</strong> · i3 – Interdisciplinary Institute for Innovation, Télécom Paris (CNRS UMR 9217) · Supervisors: Prof. Tiphaine Viard, Prof. Maria Boritchev, Prof. Thomas Le Goff</div>
     <div class="modal-dates">May 2026–Aug 2026</div>
+    <img class="modal-shot" src="img/cassation.webp" alt="Figure 1: zones of a ruling and extraction pipeline" loading="lazy" />
 
-    <p>
-      A computational analysis of civil rulings from the French Supreme Court
-      (<em>Cour de cassation</em>), using Judilibre open data. The codified
-      rhetorical structure of <em>cassation</em> rulings makes it possible to
-      map each ground of appeal to the court's response at scale.
-    </p>
-
-    <h3>What I built</h3>
-    <ul>
-      <li>A large-scale extraction pipeline over the five civil chambers</li>
-      <li>121K+ ground–response argument pairs across 86K decisions</li>
-      <li>The resulting dataset and tool paper, as lead author</li>
-    </ul>
+    <p>Large-scale extraction pipeline that uses the codified structure of <em>cassation</em> rulings to map each ground of appeal to the court's response. It yields 121K+ argument pairs across 86K decisions and the five civil chambers.</p>
 
     <div class="modal-paper">
       Avrile Floro, Tamara Dhorasoo, Nils Holzenberger, Thomas Le Goff, Tiphaine Viard, and Maria Boritchev. 2026.
       <em>A Grammar of French Civil Cassation: A Ground-Level Dataset and Tool.</em>
-      In Legal Knowledge and Information Systems: JURIX 2026, pages 238–250, Toulouse, France. IOS Press.
+      In Legal Knowledge and Information Systems: JURIX 2026, pages 238–250, Toulouse, France. IOS Press. <strong>Best Student Paper Runner-up.</strong>
       <a href="https://doi.org/10.3233/FAIA261393" target="_blank" rel="noopener">IOS Press →</a>
       <a href="https://github.com/avrilemay/cassation-grammar" target="_blank" rel="noopener">Code →</a>
       <a href="https://grammaire-cassation.fr/" target="_blank" rel="noopener">Website →</a>
@@ -1739,7 +1607,7 @@
 </div>
 
 <script>
-  const cards = document.querySelectorAll('.research-card');
+  const cards = document.querySelectorAll('.project-tile');
   const backdrops = document.querySelectorAll('.modal-backdrop');
 
   function openModal(id) {
@@ -1765,12 +1633,26 @@
     // (3D tilt removed — flat terminal aesthetic)
   });
 
+  // news links that open a project (delegated: the ticker clones the list)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-open]');
+    if (a && !e.defaultPrevented) setTimeout(() => openModal(a.dataset.open), 60);
+  });
+
   backdrops.forEach(b => {
     b.addEventListener('click', e => { if (e.target === b) closeAllModals(); });
     b.querySelector('.modal-close')?.addEventListener('click', closeAllModals);
   });
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+
+  // videos: muted autoplay while visible, paused otherwise
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }), { threshold: 0.25 });
+    document.querySelectorAll('video').forEach(v => { v.muted = true; seen.observe(v); });
+  }
 
   /* ===== File-tab navigation (one "open file" at a time, no long scroll) ===== */
   const FILES = {
@@ -1800,10 +1682,10 @@
               ArrowLeft / Esc go back to the tree; ArrowRight / Enter open the entry */
   const fileOrder = Array.from(navItems, li => li.querySelector('a').getAttribute('href').slice(1));
   const ITEMS = {
-    research: '.research-card',
+    research: '.project-tile',
     publications: '.pub',
     awards: '.award',
-    projects: '.project-feature, .project-card',
+    projects: '.project-tile',
     education: '.timeline-item',
     teaching: '.timeline-item',
     contact: '.contact-grid a'
@@ -1864,7 +1746,7 @@
   function activateItem() {
     const el = currentItems()[itemIdx];
     if (!el) return;
-    if (el.classList.contains('research-card')) { el.click(); return; }  // opens its modal
+    if (el.dataset.modal) { el.click(); return; }  // opens its modal
     const link = el.matches('a') ? el : el.querySelector('a[href]');
     if (link) link.click();
   }
@@ -2045,7 +1927,7 @@
   animateRing();
 
   // Grow on hoverable elements
-  const hoverables = document.querySelectorAll('a, button, .research-card, .modal-close, [role="button"], .cv-button');
+  const hoverables = document.querySelectorAll('a, button, .project-tile, .modal-close, [role="button"], .cv-button');
   hoverables.forEach(el => {
     el.addEventListener('mouseenter', () => ring.classList.add('grow'));
     el.addEventListener('mouseleave', () => ring.classList.remove('grow'));
